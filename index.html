@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elster um Mitternacht</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#34101b;--panel:#4d1a29;--line:#7a3a4b;--ink:#fff1ea;--soft:#e2bdb9;--sheen:#4fd0c0;--deep:#0c3b3b;--taxi:#e9b02f;--bus:#d5362f;--tube:#3d3fa8;--boat:#12807d;--smoke:#5b5563;--land:#ddd5df}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:46px;border:0;border-radius:12px;padding:10px 16px;background:var(--panel);font-weight:600;cursor:pointer;touch-action:manipulation}
+button.main{background:var(--sheen);color:#06302f;font-weight:800}
+button.line{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--sheen);outline-offset:2px}
+input,select{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:#290b14;padding:8px 12px}
+label{display:block;font-weight:600}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="c0" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#bfe9e2"/><path d="M8 58c0-26 8-46 27-46 13 0 19 9 19 19 0 15-10 31-24 32C20 64 12 62 8 58z" fill="#171a26"/><path d="M12 60c2-14 8-22 18-20 8 2 10 12 4 22-8 2-17 1-22-2z" fill="#fff"/><path d="M14 40c2-14 9-24 20-26-7 7-11 16-13 27z" fill="#2d6f86"/><path d="M50 24l13 6-13 5c-3-3-3-8 0-11z" fill="#3a3b46"/><circle cx="41" cy="25" r="5" fill="#fff"/><circle cx="42.500" cy="25" r="2.600" fill="#171a26"/><circle cx="59" cy="37" r="5" fill="none" stroke="#e9b02f" stroke-width="2.500"/><path d="M56 31l3-3 3 3-3 3z" fill="#e8477a"/></symbol>
+<symbol id="c1" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#f0a35b"/><path d="M6 40L12 30 9 20 20 20 22 9 32 15 42 9 45 20 55 20 52 30 58 40 54 56H10z" fill="#5a3a2c"/><ellipse cx="32" cy="41" rx="17" ry="16" fill="#f2d3ab"/><circle cx="25" cy="37" r="3" fill="#22140f"/><circle cx="39" cy="37" r="3" fill="#22140f"/><ellipse cx="32" cy="46" rx="5" ry="4" fill="#22140f"/><path d="M26 52q6 4 12 0" stroke="#22140f" stroke-width="2" fill="none"/></symbol>
+<symbol id="c2" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#9fd0ea"/><path d="M10 8l14 12h16L54 8l1 26-23 24L9 34z" fill="#d9652a"/><path d="M9 34l16 0 7 12 7-12h16L32 59z" fill="#fff3e6"/><circle cx="22" cy="32" r="3" fill="#28120a"/><circle cx="42" cy="32" r="3" fill="#28120a"/><circle cx="32" cy="54" r="4" fill="#28120a"/><path d="M14 14l7 7-6 3zM50 14l-7 7 6 3z" fill="#5d2410"/></symbol>
+<symbol id="c3" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#c7b2ea"/><circle cx="13" cy="19" r="7" fill="#2b2b33"/><circle cx="51" cy="19" r="7" fill="#2b2b33"/><path d="M32 10c16 0 23 10 22 24-1 13-11 24-22 24S11 47 10 34C9 20 16 10 32 10z" fill="#fbf7f2"/><path d="M15 17c7 3 12 12 11 30-7-3-13-9-15-18zM49 17c-7 3-12 12-11 30 7-3 13-9 15-18z" fill="#2b2b33"/><circle cx="21" cy="32" r="2.800" fill="#fff"/><circle cx="43" cy="32" r="2.800" fill="#fff"/><ellipse cx="32" cy="50" rx="6" ry="4.500" fill="#2b2b33"/></symbol>
+<symbol id="c4" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#f4c6d3"/><path d="M20 63c0-14 6-18 6-30 0-14 6-21 15-21 8 0 12 6 12 12 0 8-8 9-9 18-1 9 2 14 2 21z" fill="#7d93a8"/><path d="M41 12c-8-4-20-3-30 5 10-1 18 1 25 6z" fill="#27374a"/><path d="M36 22L4 33l33 1c4-3 4-9-1-12z" fill="#e9b02f"/><circle cx="41" cy="22" r="4.500" fill="#fff"/><circle cx="40" cy="22" r="2.300" fill="#1a2430"/></symbol>
+<symbol id="c5" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#b9d98a"/><circle cx="14" cy="24" r="5" fill="#6b4630"/><circle cx="50" cy="24" r="5" fill="#6b4630"/><ellipse cx="32" cy="34" rx="22" ry="23" fill="#8b5d40"/><ellipse cx="32" cy="44" rx="15" ry="12" fill="#f0dcc4"/><circle cx="23" cy="29" r="3" fill="#24150d"/><circle cx="41" cy="29" r="3" fill="#24150d"/><ellipse cx="32" cy="38" rx="5" ry="3.500" fill="#24150d"/><path d="M12 42l12 1M12 49l12-2M52 42l-12 1M52 49l-12-2" stroke="#24150d" stroke-width="1.500"/></symbol>
+<symbol id="i-t" viewBox="0 0 32 24"><path d="M3 18v-6l5-2 4-6h11l3 6 3 2v6z" fill="currentColor"/><circle cx="9" cy="19" r="3.500" fill="currentColor" stroke="#0006"/><circle cx="23" cy="19" r="3.500" fill="currentColor" stroke="#0006"/></symbol>
+<symbol id="i-b" viewBox="0 0 32 24"><path d="M4 2h24v18H4z" fill="currentColor"/><path d="M6 5h20v4H6zM6 12h20v3H6z" fill="#0008"/><circle cx="10" cy="20" r="3" fill="currentColor" stroke="#0008"/><circle cx="22" cy="20" r="3" fill="currentColor" stroke="#0008"/></symbol>
+<symbol id="i-u" viewBox="0 0 32 24"><path d="M7 21V9a9 7 0 0118 0v12z" fill="currentColor"/><path d="M10 9h12v5H10z" fill="#0008"/><path d="M11 17h3v2h-3zM18 17h3v2h-3z" fill="#0008"/></symbol>
+<symbol id="i-s" viewBox="0 0 32 24"><path d="M8 20a5 5 0 010-10 7 7 0 0113-3 6 6 0 013 13z" fill="currentColor"/></symbol>
+<symbol id="i-d" viewBox="0 0 32 24"><path d="M3 4l11 8L3 20zM16 4l12 8-12 8z" fill="currentColor"/></symbol>
+<symbol id="i-e" viewBox="0 0 32 24"><path d="M2 12Q16-3 30 12 16 27 2 12z" fill="currentColor"/><circle cx="16" cy="12" r="4.500" fill="#34101b"/></symbol>
+<symbol id="i-j" viewBox="0 0 32 24"><path d="M8 3h16l5 7-13 13L3 10z" fill="currentColor"/><path d="M3 10h26M12 10l4 13 4-13" stroke="#0005" fill="none"/></symbol>
+</defs></svg>
+
+<style>
+#home{min-height:100%}
+#home svg.sky{display:block;width:100%;height:min(47vh,430px);background:#6d2440}
+.wrap{max-width:620px;margin:auto;padding:20px 18px 40px;display:grid;gap:18px}
+#home h1{font-size:clamp(36px,11vw,52px)}
+.lead{color:var(--soft);max-width:44ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.join{display:grid;grid-template-columns:1fr auto;gap:10px}
+#code{text-transform:uppercase;font-weight:800;letter-spacing:.12em}
+#code::placeholder{text-transform:none;letter-spacing:0;font-weight:400;color:var(--soft)}
+.box{display:grid;gap:12px;background:var(--panel);border-radius:18px;padding:16px}
+.box button.line{box-shadow:inset 0 0 0 1.5px #a35f70}
+.open button{width:100%;display:flex;justify-content:space-between;background:#290b14;margin-top:8px}
+.note{font-size:14px;color:var(--soft)}
+</style>
+<main id="home">
+<svg class="sky" viewBox="0 0 600 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Eine Elster mit gestohlener Kette auf einem Schornstein über London">
+<defs><linearGradient id="g1" x2="0" y2="1"><stop stop-color="#5a1c38"/><stop offset="1" stop-color="#d58a86"/></linearGradient><linearGradient id="g2" x2="0" y2="1"><stop stop-color="#a9596b"/><stop offset="1" stop-color="#d79a93"/></linearGradient></defs>
+<path fill="url(#g1)" d="M-400-400h1400v900H-400z"/><circle cx="410" cy="120" r="74" fill="#ffe9d2"/><circle cx="388" cy="104" r="10" fill="#f3d3bb"/><circle cx="432" cy="142" r="15" fill="#f3d3bb"/>
+<path fill="url(#g2)" d="M-400 300h420v-50h30v-40l12-16 12 16v40h40v26h60a46 46 0 0192 0h20v-24h40v30h70v-90l14-34 14 34v90h60v-30h30v-60h10v60h30v36h500v200H-400z"/>
+<path fill="#f3c9bd" opacity=".55" d="M-400 296q130-26 260 0t260 0 260 0 260 0 360 0v60H-400z"/>
+<path fill="#7b2d44" d="M-400 340h380l60-40 60 40h40v-46h20v46h110l70-46 70 46h60v-60h22v60h40l60-36 60 36h400v160H-400z"/>
+<g fill="#ffdca0"><path d="M30 326h12v14H30zM290 324h12v14h-12zM318 324h12v14h-12zM540 326h12v14h-12z"/></g>
+<path fill="#34101b" d="M-400 384h460l30-22h180l30 22h700v120H-400z"/>
+<path fill="#5a2032" d="M130 268h96v100h-96z"/><path fill="#451725" d="M190 268h36v100h-36z"/><path fill="#7a3245" d="M120 256h116v16H120z"/><path fill="#8d4256" d="M138 232h28v24h-28zM190 232h28v24h-28z"/>
+<path fill="#10131d" d="M148 226L62 300l14 6 92-62z"/><path fill="#1f5f74" d="M150 226L70 296l8 4 84-60z"/>
+<path fill="#171a26" d="M132 206c0-48 34-60 50-92 8-18 24-28 42-24 20 4 28 22 24 38-4 20-10 30-12 52-3 34-26 52-58 50-26-1-46-6-46-24z"/>
+<path fill="#fff" d="M178 226c36 4 54-18 52-50-1-14-10-18-22-12-20 10-34 34-30 62z"/><path fill="#fff" d="M140 200c10-26 24-40 44-48-4 24-14 42-34 58z"/>
+<path fill="#2d7f92" d="M138 212c4-30 22-54 46-72-2 34-14 60-36 82z"/><path fill="#171a26" d="M136 218c10-18 22-34 38-46-4 26-12 42-28 54z"/>
+<path fill="#4a4b58" d="M246 104l40 16-40 12c-6-8-6-20 0-28z"/><circle cx="226" cy="108" r="8" fill="#fff"/><circle cx="228" cy="108" r="4.500" fill="#171a26"/>
+<path d="M174 228v16M196 228v16" stroke="#2b1a20" stroke-width="5"/>
+<path d="M272 124q-22 46 6 58 30-12 4-60" fill="none" stroke="#e9b02f" stroke-width="4"/><path d="M278 176l13 13-13 17-13-17z" fill="#e8477a"/><path d="M278 176l5 13-5 17-5-17z" fill="#ff9dbd"/>
+</svg>
+<div class="wrap">
+<div><h1>Elster um Mitternacht</h1><p class="lead" style="margin-top:10px">Einer von euch ist der Dieb und flieht heimlich durch London. Alle anderen sind Detektive und jagen ihn. Nach 18 Zügen ist er entkommen.</p></div>
+<section class="box"><h2>Jeder am eigenen Handy</h2>
+<label for="nick">Dein Name</label><input id="nick" maxlength="14" autocomplete="off" placeholder="So sehen dich die anderen">
+<button class="main" data-a="create">Lobby eröffnen</button>
+<div class="join"><input id="code" maxlength="4" autocomplete="off" aria-label="Lobby-Code" placeholder="Lobby-Code"><button class="line" data-a="join">Beitreten</button></div>
+<p id="net" class="note" role="status">Verbindung zu den Lobbys…</p></section>
+<section class="box"><h2>Alle an diesem Handy</h2><p class="note">Reicht es herum oder spiel allein gegen den Computer.</p><button class="main" data-a="local">Spiel vorbereiten</button><button class="line" id="resume" data-a="resume" hidden>Letztes Spiel fortsetzen</button></section>
+<button class="line" data-a="rules">Spielregeln</button>
+</div></main>
+
+<style>
+.seat{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center}
+.seat svg{width:48px;height:48px}
+.seat b{display:block;line-height:1.2}
+.seat select{margin-top:4px}
+.big{font:400 58px/1 "Yeseva One",Georgia,serif;letter-spacing:.1em;color:var(--sheen)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips>*{background:#290b14;border-radius:99px;padding:8px 14px;min-height:0;font-weight:600}
+.opt{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;font-weight:400}
+.opt select{width:auto}.opt input{width:26px;min-height:26px;accent-color:var(--sheen)}
+</style>
+<main id="setup" hidden><div class="wrap" id="setupIn"></div></main>
+
+<style>
+#game{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+#top{background:var(--bg);padding:8px 10px 8px}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.bar h2{flex:1;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{min-height:44px;padding:6px 14px}
+#cast{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:6px}
+#cast div{flex:1 0 122px;display:flex;align-items:center;gap:6px;background:var(--panel);border-radius:10px;padding:4px 6px;font-size:13px;line-height:1.2}
+#cast svg{width:30px;height:30px;flex:none}#cast b,#cast i{display:block;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cast i{color:var(--soft)}
+#cast .on{background:var(--sheen);color:#06302f}#cast .on i{color:#06302f}#cast .thief:not(.on){box-shadow:inset 0 0 0 2px #e8477a}
+#map .pn{font-size:16px;fill:#fff1ea;stroke:#34101b;stroke-width:5;paint-order:stroke;stroke-linejoin:round}#map.far .pn{font-size:27px;stroke-width:8}
+.lineup{display:grid;gap:8px}.lineup div{display:flex;align-items:center;gap:12px;background:#290b14;border-radius:12px;padding:8px 12px}.lineup svg{width:42px;height:42px;flex:none}.lineup b,.lineup i{display:block;font-style:normal;line-height:1.25}.lineup .me{box-shadow:inset 0 0 0 2px var(--sheen)}
+#track{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+#track div{flex:1 0 32px;height:42px;border-radius:7px;background:#290b14;display:grid;place-items:center;position:relative;font-size:13px;color:var(--soft)}
+#track svg{width:24px;height:18px}
+#track .eye{box-shadow:inset 0 0 0 2px #e8477a;color:#ff9dbd}
+#track .now{outline:2px solid var(--sheen);outline-offset:-2px}
+#track .t{background:var(--taxi);color:#2c1d00}#track .b{background:var(--bus);color:#fff}#track .u{background:var(--tube);color:#fff}#track .s{background:var(--smoke);color:#fff}
+#stage{position:relative;background:var(--land);overflow:hidden}
+#map{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+#map text{font-family:Figtree,sans-serif;font-weight:800;text-anchor:middle}
+#map .nm{font-size:15px;font-weight:600;fill:#33202b;stroke:#efe9f0;stroke-width:4;paint-order:stroke;stroke-linejoin:round}
+#map.far .nm{display:none}
+#map .go{fill:none;stroke:#0d7f78;stroke-width:6;animation:pulse 1.3s infinite}
+#map .sel{fill:#0d7f7855;stroke:#0d7f78;stroke-width:8}
+#map .maybe{fill:#e8477a66}
+@keyframes pulse{50%{stroke-width:11;opacity:.55}}
+#map .pawn{transition:transform .45s ease-in-out}
+#zoom{position:absolute;right:10px;top:10px;display:grid;gap:8px}
+#zoom button{background:#34101bee;min-width:46px;padding:8px;font-size:15px}
+#say{position:absolute;left:10px;right:70px;top:10px;background:#34101bee;border-radius:12px;padding:9px 13px;font-size:15px;line-height:1.35;pointer-events:none;width:fit-content;max-width:calc(100% - 80px)}
+#panel{background:var(--bg);padding:10px 12px 14px;display:grid;gap:10px;max-height:46vh;overflow:auto}
+.who{display:flex;align-items:center;gap:10px}.who svg{width:44px;height:44px;flex:none}.who b{display:block;line-height:1.2}.who .note{line-height:1.3}
+.hand{display:flex;gap:6px}
+.tk{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:9px;min-height:40px;padding:4px 6px;font-weight:800;color:#fff}
+.tk svg{width:26px;height:20px;flex:none}
+.tk.t{background:var(--taxi);color:#2c1d00}.tk.b{background:var(--bus)}.tk.u{background:var(--tube)}.tk.s{background:var(--smoke)}.tk.d{background:var(--deep)}
+.tk.zero{opacity:.4}button.tk{min-height:50px}
+.acts{display:flex;gap:8px}.acts button{flex:1;padding:8px;font-size:15px}
+.mv{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:4px 0;border-top:1px solid var(--line)}
+.mv span{display:flex;gap:6px}.mv button.tk{min-width:52px;min-height:44px}
+#gate{position:fixed;inset:0;background:var(--bg);display:grid;place-content:center;justify-items:center;text-align:center;gap:18px;padding:24px;z-index:5}
+#gate svg{width:150px;height:150px}#gate h2{font-size:34px}#gate p{max-width:32ch;color:var(--soft)}
+@media(min-width:900px){#game{grid-template:auto 1fr/minmax(0,1fr) 380px}#top{grid-column:1/3}#panel{max-height:none;align-content:start}}
+</style>
+<main id="game" hidden>
+<div id="top"><div class="bar"><h2 id="clock"></h2><button data-a="rules">Regeln</button><button data-a="menu">Menü</button></div><div id="cast" aria-label="Wer ist wer"></div><div id="track" aria-label="Tickets, die der Dieb benutzt hat"></div></div>
+<div id="stage"><svg id="map" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Karte von London mit Orten und Verbindungen"></svg><div id="say" role="status"></div><div id="zoom"><button data-a="zin" aria-label="Vergrößern">+</button><button data-a="zout" aria-label="Verkleinern">−</button><button data-a="fit">Alles</button></div></div>
+<div id="panel"></div>
+</main>
+<div id="gate" hidden></div>
+
+<style>
+dialog{border:0;border-radius:18px;background:var(--panel);color:var(--ink);width:min(560px,calc(100% - 24px));max-height:88%;padding:20px;overflow:auto}
+dialog::backdrop{background:#1a060dcc}
+dialog .in{display:grid;gap:14px}
+dialog ul{margin:0;padding-left:20px;display:grid;gap:6px}
+dialog h3{margin-top:6px;font-size:21px}
+#toast{position:fixed;left:16px;right:16px;bottom:24px;margin:auto;width:fit-content;max-width:480px;background:#fff1ea;color:#34101b;border-radius:12px;padding:12px 16px;font-weight:600;z-index:9}
+</style>
+<dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
+<template id="rules"><h2>Spielregeln</h2>
+<h3>Wer ist was?</h3><ul><li><b>Der Dieb</b> (die Elster) flieht allein und zieht heimlich. Er gewinnt, wenn er alle 18 Züge frei bleibt.</li><li><b>Die Detektive</b> (alle anderen Tiere) spielen zusammen. Sie gewinnen, wenn einer auf dem Ort des Diebs landet oder der Dieb nirgends mehr hinkann.</li></ul>
+<h3>So läuft eine Runde</h3><ul><li>Zuerst fährt der Dieb. Alle sehen sein Ticket, aber nicht sein Ziel.</li><li>Dann fahren die Detektive nacheinander, für alle sichtbar. Zwei Detektive dürfen nicht am selben Ort stehen.</li><li>Nach Zug 3, 7, 11, 15 und 18 zeigt die Karte, wo der Dieb ist.</li></ul>
+<h3>Womit ihr fahrt</h3><ul><li><b>Taxi</b> (dünne gelbe Linien): kurze Strecken, von jedem Ort aus.</li><li><b>Bus</b> (rote Linien): weiter, ab Orten mit rotem Ring.</li><li><b>U-Bahn</b> (gestrichelte blaue Linien): am weitesten, ab Orten mit blauem Ring.</li><li><b>Boot</b> (gepunktete grüne Linien): nur für den Dieb, mit einem Rauch-Ticket.</li></ul>
+<h3>Tickets</h3><ul><li>Jeder Detektiv startet mit 9 Taxi, 7 Bus und 5 U-Bahn. Jedes benutzte Ticket bekommt der Dieb.</li><li>Der Dieb startet mit 4 Taxi, 3 Bus, 3 U-Bahn, 3 Rauch und 2 Doppelzügen.</li><li><b>Rauch</b> gilt für jede Fahrt und verrät nicht, womit der Dieb fuhr.</li><li><b>Doppelzug</b>: Der Dieb fährt zweimal hintereinander. Beide Fahrten zählen zu den 18 Zügen.</li><li>Wer als Detektiv nicht fahren kann, setzt aus. Kann keiner mehr fahren, gewinnt der Dieb.</li></ul>
+<h3>Juwelen und Trillerpfeifen (abschaltbar)</h3><ul><li>Vier Juwelen liegen auf der Karte. Hält der Dieb dort, stiehlt er eins und bekommt ein Rauch-Ticket. Der Alarm verrät aber allen, wo er ist.</li><li>Jeder Detektiv darf einmal pro Spiel vor seinem Zug pfeifen. Dann erfahrt ihr, ob der Dieb nördlich oder südlich der Themse ist.</li></ul>
+<button class="main" data-a="close">Alles klar</button></template>
+<div id="toast" role="status" hidden></div>
+
+<script>
+/* ===== ONLINE LOBBIES: paste your Firebase Realtime Database address between the quotes ===== */
+const FIREBASE_URL = "";
+/* It looks like https://something-default-rtdb.europe-west1.firebasedatabase.app ============= */
+</script>
+<script>
+/*ENGINE*/
+const RAW=`ham Hampstead 330 60|hig Highgate 470 48|kil Kilburn 165 120|bel Belsize Park 335 155|cam Camden Town 455 205|ken Kentish Town 500 118|hol Holloway 615 95|fin Finsbury Park 725 48|sto Stoke Newington 850 80|hib Highbury 710 160|dal Dalston 845 180|hac Hackney 950 135|sjw St John’s Wood 245 228|pri Primrose Hill 355 252|kgx King’s Cross 570 240|ang Angel 680 258|hox Hoxton 800 268|bet Bethnal Green 925 262|mai Maida Vale 135 235|eus Euston 490 300|reg Regent’s Park 395 340|bak Baker Street 300 335|pad Paddington 190 335|not Notting Hill 70 365|blo Bloomsbury 565 345|cle Clerkenwell 655 345|old Old Street 750 350|sho Shoreditch 840 362|mil Mile End 950 370|mar Marylebone 275 420|oxf Oxford Circus 385 430|soh Soho 475 405|hbn Holborn 590 435|bar Barbican 690 430|liv Liverpool Street 790 440|whi Whitechapel 890 455|arc Marble Arch 185 440|bay Bayswater 100 475|shb Shepherd’s Bush 35 560|may Mayfair 300 505|pic Piccadilly 410 520|cov Covent Garden 505 495|fle Fleet Street 605 520|stp St Paul’s 700 512|ban Bank 780 525|tow Tower Hill 865 545|lim Limehouse 955 555|hyd Hyde Park 210 535|kns Kensington 120 580|hmm Hammersmith 35 690|kni Knightsbridge 235 625|grp Green Park 345 600|cha Charing Cross 475 590|vic Victoria 345 690|wes Westminster 455 685|sks South Kensington 180 705|ear Earl’s Court 95 755|slo Sloane Square 275 760|pim Pimlico 390 775|che Chelsea 200 820|ful Fulham 95 845|can Canary Wharf 918 665|wat Waterloo 600 680 s|sou Bankside 690 645 s|lon London Bridge 780 665 s|brm Bermondsey 780 755 s|ele Elephant & Castle 680 765 s|lam Lambeth 575 780 s|vau Vauxhall 510 885 s|bat Battersea 385 940 s|put Putney 100 975 s|wan Wandsworth 230 1000 s|cla Clapham 420 1050 s|swl Stockwell 530 985 s|brx Brixton 600 1080 s|kng Kennington 635 870 s|cbw Camberwell 725 890 s|rot Rotherhithe 800 845 s|pec Peckham 815 960 s|dep Deptford 890 900 s|grn Greenwich 965 860 s|new New Cross 900 1000 s|dul Dulwich 725 1070 s|bla Blackheath 965 1080 s|clj Clapham Junction 305 1080 s|wim Wimbledon 130 1090 s|syd Sydenham 840 1100 s`;
+const N=RAW.split('|').map((l,i)=>{const w=l.split(' '),s=w[w.length-1]==='s'&&w.pop();const y=+w.pop(),x=+w.pop();return{i,k:w.shift(),name:w.join(' '),x,y,s:!!s}});
+const K=Object.fromEntries(N.map(n=>[n.k,n.i]));
+const E=N.map(()=>[]),LINKS=[];
+const link=(a,b,t)=>{if(LINKS.some(l=>l.t===t&&(l.a===a&&l.b===b||l.a===b&&l.b===a)))return;LINKS.push({a,b,t});E[a].push([b,t]);E[b].push([a,t])};
+for(const a of N)for(const b of N)if(a.i<b.i&&a.s===b.s&&Math.hypot(a.x-b.x,a.y-b.y)<175&&!N.some(c=>c!==a&&c!==b&&(a.x-c.x)*(b.x-c.x)+(a.y-c.y)*(b.y-c.y)<0))link(a.i,b.i,'t');
+const lines=(s,t)=>s.split(',').forEach(r=>{const q=r.trim().split(' ').map(k=>K[k]);for(let i=1;i<q.length;i++)link(q[i-1],q[i],t)});
+lines('ful put,che bat,pim vau,wes wat,wes lam,cha wat,stp sou,ban lon,tow brm,can grn,lim can','t');
+lines('ham cam kgx bar ban lon ele cbw dul,kil mai pad arc oxf cha wat ele kng swl cla,hig hol hib ang old liv tow,sto hox liv,hac bet whi lim,not arc may cha fle ban whi mil,hmm kns kni pic hbn cle hox bet,hmm ear che slo vic wes,put wan bat vau lam wat,wan clj cla brx cbw pec new grn,sjw bak oxf cov stp,ear sks hyd bay,cam reg mar kni slo bat,eus soh pic vic pim,lon rot dep new syd,wim clj,grn bla syd dul brx','b');
+lines('shb arc oxf hbn ban mil,hmm sks vic wes stp tow whi,brx vau vic oxf kgx fin,hig cam kgx old ban ele swl cla,kil bak wes lon can grn,not pad bak kgx liv,wim ear pad,pad bak oxf wat ele,ham cam oxf','u');
+lines('put bat wes sou tow can grn','f');
+const D=N.map(n=>{const d=N.map(()=>99);d[n.i]=0;const q=[n.i];for(const a of q)for(const[b,t]of E[a])if(t!=='f'&&d[b]>d[a]+1){d[b]=d[a]+1;q.push(b)}return d});
+const JEWELS=['blo','tow','sks','grn'].map(k=>K[k]),SEEN=[3,7,11,15,18],LAST=18;
+const CAST=[['Der Dieb','Elster'],['Detektiv 1','Igel'],['Detektiv 2','Fuchs'],['Detektiv 3','Dachs'],['Detektiv 4','Reiher'],['Detektiv 5','Otter']];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function newGame(o){const n=o.dets,j=o.extras?JEWELS.slice():[];let pos,far;
+ do{pos=[0];while(pos.length<=n){const p=pick(N).i;if(!pos.includes(p)&&!j.includes(p)&&pos.slice(1).every(q=>D[p][q]>2))pos.push(p)}
+ far=N.map(x=>x.i).filter(p=>!j.includes(p)&&pos.slice(1).every(q=>D[p][q]>=3))}while(far.length<8);
+ pos[0]=pick(far);
+ return{id:Math.random().toString(36).slice(2),n,extras:!!o.extras,hints:!!o.hints,sharp:o.sharp!==false,hour:0,turn:0,dbl:0,pos,start:pos.slice(),tk:[{t:4,b:3,u:3,s:3,d:2},...Array.from({length:n},()=>({t:9,b:7,u:5}))],whistle:Array(n+1).fill(!!o.extras),log:[],seen:null,poss:far,jewels:j,skips:0,over:null}}
+function moves(g,s){const out=[],tk=g.tk[s],occ=g.pos.slice(1);for(const[to,t]of E[g.pos[s]]){if(occ.includes(to))continue;if(t!=='f'&&tk[t]>0)out.push({to,t});if(s===0&&tk.s>0&&!out.some(m=>m.to===to&&m.t==='s'))out.push({to,t:'s'})}return out}
+function spread(g,t){const occ=g.pos.slice(1),r=new Set;for(const p of g.poss)for(const[q,k]of E[p])if((t==='s'||k===t)&&!occ.includes(q)&&!g.jewels.includes(q))r.add(q);return[...r]}
+function end(g,win,why,by){g.over={win,why,by:by||0}}
+function next(g){ // hands the turn on, skipping stranded detectives
+ for(;;){if(g.over)return;
+  if(g.turn===0){if(g.dbl>0){g.dbl--;if(!moves(g,0).length)end(g,'d','trapped');return}g.turn=1;g.skips=0}
+  else{g.turn++}
+  if(g.turn>g.n){if(g.skips===g.n)return end(g,'m','stranded');if(g.hour>=LAST)return end(g,'m','dawn');g.turn=0;if(!moves(g,0).length)end(g,'d','trapped');return}
+  if(moves(g,g.turn).length)return;g.skips++;g.log.push({k:'x',s:g.turn})}}
+function play(g,m){const s=g.turn;if(g.over||!moves(g,s).some(x=>x.to===m.to&&x.t===m.t))return false;
+ const from=g.pos[s];g.tk[s][m.t]--;g.pos[s]=m.to;
+ if(s===0){g.hour++;const ev={k:'m',s,t:m.t,from,to:m.to,h:g.hour};
+  const ji=g.jewels.indexOf(m.to);g.poss=spread(g,m.t);
+  if(ji>=0){g.jewels.splice(ji,1);g.tk[0].s++;ev.j=1}
+  if(SEEN.includes(g.hour))ev.v=1;
+  if(ev.j||ev.v){g.poss=[m.to];g.seen={at:m.to,h:g.hour}}
+  g.log.push(ev)}
+ else{g.tk[0][m.t]++;g.log.push({k:'m',s,t:m.t,from,to:m.to});g.poss=g.poss.filter(p=>p!==m.to);
+  if(m.to===g.pos[0])end(g,'d','caught',s)}
+ next(g);return true}
+function double(g){if(g.turn||g.over||g.dbl||!g.tk[0].d||g.hour>=LAST-1)return false;g.tk[0].d--;g.dbl=1;g.log.push({k:'d',s:0});return true}
+function whistle(g){const s=g.turn;if(!s||g.over||!g.whistle[s]||!g.hour)return false;g.whistle[s]=false;const south=N[g.pos[0]].s;g.poss=g.poss.filter(p=>N[p].s===south);g.log.push({k:'w',s,south});return true}
+function bot(g){const s=g.turn,ms=moves(g,s),noise=()=>Math.random()*(g.sharp?.6:3);let best,bs=-1e9;
+ if(s===0){const dets=g.pos.slice(1);for(const m of ms){const pub=SEEN.includes(g.hour+1)||g.jewels.includes(m.to),P=pub?1:Math.max(1,spread(g,m.t).length);const ds=dets.map(d=>D[d][m.to]),d=Math.min(...ds);
+   let v=Math.min(d,5)*3-ds.filter(x=>x===1).length*45/Math.sqrt(P)+Math.min(P,16)*.6+Math.min(new Set(E[m.to].map(e=>e[0])).size,8)*.5+noise();
+   if(m.t==='s')v-=SEEN.includes(g.hour)&&!pub?0:pub?9:5;if(g.jewels.includes(m.to))v+=d>=4?5:-6;if(v>bs)bs=v,best=m}
+  if(!g.dbl&&g.tk[0].d&&g.hour<LAST-1&&bs<(g.sharp?1:-12))double(g)}
+ else{const n=g.poss.length,so=g.poss.filter(p=>N[p].s).length;if(g.whistle[s]&&g.hour&&n>=6&&Math.min(so,n-so)/n>.3)whistle(g);
+  const P=g.poss,oth=g.pos.filter((_,i)=>i&&i!==s);for(const m of ms){let v=0;for(const p of P){const d=D[m.to][p];v-=Math.min(d,Math.min(...oth.map(o=>D[o][p])))*1+d*.55}v/=P.length||1;v*=2;if(P.includes(m.to))v+=5/P.length;v-=m.t==='u'?.25:0;v+=noise()*.5;if(v>bs)bs=v,best=m}}
+ return play(g,best)}
+function runBots(g,seats){let c=0;while(!g.over&&seats[g.turn]==='bot'&&c++<200)bot(g)}
+/*END*/
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get(k){try{return JSON.parse(localStorage.getItem('magpie.'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('magpie.'+k,JSON.stringify(v))}catch(e){}}};
+const T={t:'Taxi',b:'Bus',u:'U-Bahn',s:'Rauch',d:'Doppelzug'},ic=(t)=>`<svg aria-hidden="true"><use href="#i-${t}"/></svg>`,face=i=>`<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#c${i}"/></svg>`;
+const BY={t:'mit dem Taxi',b:'mit dem Bus',u:'mit der U-Bahn'};
+// Name plus Rolle, z. B. „Ben (Igel)“ oder „Anna (Dieb)“
+const tag=i=>`${nameOf(L.seats[i])} (${i?CAST[i][1]:'Dieb'})`;
+const rid=()=>Math.random().toString(36).slice(2,12);
+let pid=store.get('pid');if(!pid){pid=rid();store.set('pid',pid)}
+let db=null,mode=null,L=null,people=[],unsub=[],code=null,busy=false,sel=null,list=false,unlocked=false,shown=null,queue=0,toastT;
+const DEF={dets:4,extras:true,hints:true,sharp:true};
+const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,4200)};
+const show=id=>['home','setup','game'].forEach(x=>$(x).hidden=x!==id);
+const nameOf=id=>id==='bot'?'Computer':(people.find(p=>p.id===id)||{name:'Jemand'}).name;
+const modal=h=>{$('dlgIn').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0};
+
+/* ---------- Firebase connection (plain web requests, no library) ---------- */
+function connect(base){
+  base=base.trim().replace(/\/+$/,'');
+  const where=p=>{const s=p.split('/');return base+(s.length>2?`/P/${s[1]}${s[3]?'/'+s[3]:''}`:`/L/${s[1]}`)+'.json'};
+  const ask=async(p,o)=>{const x=await fetch(where(p),{cache:'no-store',...o});if(!x.ok)throw{code:x.status===401||x.status===403?'denied':'offline'};return x.json()};
+  const read=v=>typeof v==='string'?JSON.parse(v):undefined,snap=(id,v)=>({id,exists:typeof v==='string',data:()=>read(v),metadata:{fromCache:false}});
+  const listen=(p,give,fail)=>{let val=null,es,off=false,timer;
+    const put=(path,d)=>{if(path==='/')val=d;else{val={...(val||{})};const k=path.slice(1);if(d===null)delete val[k];else val[k]=d}};
+    const open=()=>{if(off)return;clearTimeout(timer);es&&es.close();es=new EventSource(where(p));
+      es.addEventListener('put',e=>{const m=JSON.parse(e.data);put(m.path,m.data);if(!off)give(val)});
+      es.addEventListener('patch',e=>{const m=JSON.parse(e.data);for(const k in m.data)put('/'+k,m.data[k]);if(!off)give(val)});
+      es.addEventListener('cancel',()=>{off=true;es.close();fail&&fail({code:'denied'})});
+      es.onerror=()=>{if(es.readyState===2){clearTimeout(timer);timer=setTimeout(open,2500)}}};
+    const wake=()=>{if(!document.hidden)open()};document.addEventListener('visibilitychange',wake);open();
+    return()=>{off=true;clearTimeout(timer);es.close();document.removeEventListener('visibilitychange',wake)}};
+  return{doc(p){const id=p.split('/').pop(),d={get:async()=>snap(id,await ask(p)),set:v=>ask(p,{method:'PUT',body:JSON.stringify(JSON.stringify(v))}),
+      update:async v=>d.set({...read(await ask(p)),...v}),delete:()=>ask(p,{method:'DELETE'}),onSnapshot:(f,e)=>listen(p,v=>f(snap(id,v)),e)};return d},
+    collection(p){const q=v=>({docs:Object.entries(v||{}).map(([i,x])=>snap(i,x))});return{get:async()=>q(await ask(p)),onSnapshot:(f,e)=>listen(p,v=>f(q(v)),e)}}}}
+/* ---------- lobbies ---------- */
+const lobby=()=>db.doc('lobbies/'+code),refused=e=>toast(e&&e.code==='denied'?'Die Datenbank hat das abgelehnt. Prüfe die Regeln in der Firebase-Konsole.':'Das kam nicht in der Lobby an. Prüfe deine Verbindung und versuch es noch mal.');
+function seatsFor(ids,n){return Array.from({length:n+1},(_,i)=>ids[i]||'bot')}
+function fixSeats(){const ids=people.map(p=>p.id),s=L.seats.map(x=>ids.includes(x)?x:'bot');for(const id of ids)if(!s.includes(id)){const i=s.indexOf('bot');if(i>=0)s[i]=id}while(s.length<L.set.dets+1)s.push('bot');s.length=L.set.dets+1;for(const id of ids)if(!s.includes(id)){const i=s.indexOf('bot');if(i>=0)s[i]=id}return s}
+async function commit(fn){if(busy)return;busy=true;try{
+  if(mode==='local'){const d=structuredClone(L);fn(d);L=d;L.rev++;store.set('local',{L,people});busy=false;return changed()}
+  const snap=await lobby().get();if(!snap.exists)throw{};const d=structuredClone(snap.data());
+  if(d.rev!==L.rev){L=d;busy=false;toast('Das Spiel ist schon weiter. Schau noch mal hin.');return changed()}
+  fn(d);d.rev++;await lobby().set(d)}catch(e){refused(e)}busy=false;changed()}
+async function create(){const n=nick();if(!n)return;if(!db)return toast('Die Lobbys sind noch nicht eingerichtet. An diesem Handy könnt ihr trotzdem spielen.');
+  if(busy)return;busy=true;try{const A='BCDFGHJKLMNPRSTVWXZ';let c;do{c=Array.from({length:4},()=>pick([...A])).join('')}while((await db.doc('lobbies/'+c).get()).exists);
+  await db.doc('lobbies/'+c).set({host:pid,hostName:n,status:'lobby',created:Date.now(),seats:seatsFor([pid],DEF.dets),set:DEF,game:null,rev:1});
+  busy=false;await enter(c)}catch(e){refused(e)}busy=false}
+const nick=()=>{const n=$('nick').value.trim();if(!n){toast('Gib zuerst deinen Namen ein.');$('nick').focus()}else store.set('nick',n);return n};
+async function enter(c){const n=nick();if(!n)return;if(!db)return toast('Die Lobbys sind noch nicht eingerichtet.');
+  try{const s=await db.doc('lobbies/'+c).get();if(!s.exists){store.set('code',null);return toast('Es gibt keine Lobby '+c+'. Prüfe den Code.')}
+  await db.doc('lobbies/'+c+'/players/'+pid).set({name:n,joined:Date.now()})}catch(e){return refused(e)}
+  leaveSubs();code=c;mode='net';shown=null;L=null;people=[];store.set('code',c);
+  const lost=()=>{toast('Verbindung zur Lobby verloren.');quit()};
+  unsub=[lobby().onSnapshot(s=>{if(!s.exists){if(!s.metadata.fromCache){toast('Diese Lobby wurde geschlossen.');quit()}return}L=structuredClone(s.data());changed()},lost),
+   db.collection('lobbies/'+c+'/players').onSnapshot(q=>{people=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.joined-b.joined);changed()},lost)]}
+const leaveSubs=()=>{unsub.forEach(u=>u());unsub=[]};
+function quit(){leaveSubs();store.set('code',null);mode=L=code=null;shown=null;$('gate').hidden=true;if($('dlg').open)$('dlg').close();show('home');$('resume').hidden=!store.get('local')?.L?.game}
+async function leave(){if(mode==='net'){const c=code,next=people.find(p=>p.id!==pid),l=L;leaveSubs();try{if(l.status==='lobby'&&l.host===pid){if(next)await db.doc('lobbies/'+c).update({host:next.id,hostName:next.name,rev:l.rev+1});else await db.doc('lobbies/'+c).delete()}await db.doc('lobbies/'+c+'/players/'+pid).delete()}catch(e){}}quit()}
+
+/* ---------- setup screen ---------- */
+function changed(){if(!L)return;if(L.status==='play'&&L.game)return feed();show('setup');$('gate').hidden=true;shown=null;drawSetup()}
+function seatRows(can){const opts=v=>[['bot','Computer'],...people.map(p=>[p.id,p.name])].map(([i,n])=>`<option value="${esc(i)}"${i===v?' selected':''}>${esc(n)}</option>`).join('');
+  const s=L.status==='play'?L.seats:fixSeats();return s.map((v,i)=>`<div class="seat">${face(i)}<div><label for="seat${i}"><b>${CAST[i][0]} <span class="note">(${CAST[i][1]})</span></b></label>${can?`<select id="seat${i}" data-seat="${i}">${opts(v)}</select>`:`<span class="note">${esc(nameOf(v))}${v===pid?' (du)':''}</span>`}</div></div>`).join('')}
+function drawSetup(){const net=mode==='net',can=!net||L.host===pid,a=document.activeElement,f=a&&a.id,val=f==='pname'?a.value:'';const o=L.set;
+  $('setupIn').innerHTML=(net?`<div><h2>Eure Lobby</h2><p class="big">${esc(code)}</p><p class="note">Alle öffnen diese Seite, geben den Code ein und tippen auf Beitreten.</p></div>`:`<h2 style="font-size:36px">Wer spielt mit?</h2>`)+
+  `<section class="box"><h3>Mitspieler</h3><div class="chips">${people.map(p=>net?`<span>${esc(p.name)}${p.id===L.host?', leitet die Lobby':''}</span>`:`<button data-a="drop" data-id="${esc(p.id)}" aria-label="${esc(p.name)} entfernen">${esc(p.name)} ×</button>`).join('')||'<span>Noch niemand</span>'}</div>
+  ${net?'':`<div class="join"><input id="pname" maxlength="14" autocomplete="off" aria-label="Name" placeholder="Name eingeben" value="${esc(val)}"><button data-a="addp" class="line">Hinzufügen</button></div>`}</section>
+  <section class="box"><h3>Wer ist was?</h3><p class="note">Der Dieb flieht allein. Alle Detektive spielen zusammen gegen ihn.</p>${seatRows(can)}${can?'<button class="line" data-a="shuffle">Rollen auslosen</button>':''}</section>
+  <section class="box"><h3>Einstellungen</h3>
+  <label class="opt" for="o-dets"><span>Anzahl Detektive</span><select id="o-dets" data-o="dets"${can?'':' disabled'}>${[3,4,5].map(n=>`<option${n===o.dets?' selected':''}>${n}</option>`).join('')}</select></label>
+  ${[['extras','Mit Juwelen und Trillerpfeifen'],['hints','Zeigen, wo der Dieb sein könnte'],['sharp','Schlaue Computergegner']].map(([k,t])=>`<label class="opt" for="o-${k}"><span>${t}</span><input type="checkbox" id="o-${k}" data-o="${k}"${o[k]?' checked':''}${can?'':' disabled'}></label>`).join('')}</section>
+  ${can?'<button class="main" data-a="start">Spiel starten</button>':`<p>${esc(nameOf(L.host))} startet gleich das Spiel.</p>`}<div class="two"><button class="line" data-a="rules">Spielregeln</button><button class="line" data-a="leave">Verlassen</button></div>`;
+  if(f&&$(f))$(f).focus()}
+function start(){const s=fixSeats();if(people.length>s.length)toast('Es gibt mehr Mitspieler als Rollen. Einige schauen zu.');commit(d=>{d.seats=s;d.status='play';d.game=newGame(d.set);runBots(d.game,s)})}
+
+/* ---------- map ---------- */
+const W=1000,H=1150,map=$('map');let vb={x:0,y:0,w:W,h:H};
+const col={t:'#c98f12',b:'#d5362f',u:'#3d3fa8',f:'#12807d'};
+const curve=l=>{const a=N[l.a],b=N[l.b],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),o={t:0,b:.09,u:-.1,f:.12}[l.t]*d*(l.a<l.b?1:-1);return`M${a.x} ${a.y}Q${(a.x+b.x)/2-dy/d*o} ${(a.y+b.y)/2+dx/d*o} ${b.x} ${b.y}`};
+const RIVER='M-300 770C-60 760-40 800 20 850C60 900 100 925 180 905C260 885 330 870 400 860C470 850 480 800 500 760C520 700 505 640 560 605C640 575 720 580 800 595C850 605 850 640 850 690C850 770 860 800 915 800C980 800 985 740 985 690C985 640 1010 610 1080 600L1400 600';
+const has=(i,t)=>E[i].some(e=>e[1]===t);
+map.innerHTML=`<rect x="-900" y="-900" width="2800" height="3000" fill="#ddd5df"/>
+<g fill="#c3d3b4"><path d="M250 20q70-40 130 0t70-30 10 90-120 10-90-70z"/><path d="M370 250q60-20 70 40t-30 70-70-20 30-90z"/><path d="M110 505q90-30 190 10 20 50-30 60-90 10-150-10-40-30-10-60z"/><path d="M320 575q60-20 110 40 0 30-50 20t-60-60z"/><path d="M310 890q50-10 90 10 10 30-40 25t-50-35z"/><path d="M930 890q70-20 90 40t-40 70-60-50 10-60z"/><path d="M60 1040q60-30 110 0t0 100-120 0 10-100z"/><path d="M880 180q50 0 60 30t-50 20z"/></g>
+<path d="${RIVER}" fill="none" stroke="#6f93ab" stroke-width="54"/><path d="${RIVER}" fill="none" stroke="#93b4c8" stroke-width="44"/><path d="${RIVER}" fill="none" stroke="#b5cfdd" stroke-width="3" stroke-dasharray="26 40"/>
+<g opacity=".8"><g fill="#a893ab"><path d="M418 690v-60h16v60zM415 630l11-26 11 26z"/><path d="M727 505a19 20 0 0138 0v14h-38zM743 486h6v-14h-6z"/><path d="M822 575h12v44h-12zM856 575h12v44h-12zM834 588h22v6h-22z"/></g><circle cx="540" cy="655" r="20" fill="none" stroke="#a893ab" stroke-width="5"/><path d="M540 635v40M520 655h40M526 641l28 28M554 641l-28 28" stroke="#a893ab" stroke-width="2"/><path d="M935 640v-34l9-10 9 10v34z" fill="#a893ab"/></g>
+<text x="300" y="887" font-size="19" fill="#3f6278" transform="rotate(-6 300 887)">Themse</text>
+${['t','f','b','u'].map(t=>LINKS.filter(l=>l.t===t).map(l=>(t==='u'?`<path d="${curve(l)}" fill="none" stroke="#f3eef4" stroke-width="7"/>`:'')+`<path d="${curve(l)}" fill="none" stroke="${col[t]}" stroke-width="${{t:3.5,b:5,u:5.5,f:5}[t]}"${t==='u'?' stroke-dasharray="15 6"':t==='f'?' stroke-dasharray="2 10" stroke-linecap="round"':''}/>`).join('')).join('')}
+<g id="mMaybe"></g><g id="mTrail"></g>
+${N.map(n=>`${has(n.i,'u')?`<circle cx="${n.x}" cy="${n.y}" r="23" fill="${col.u}"/>`:''}${has(n.i,'b')?`<circle cx="${n.x}" cy="${n.y}" r="19" fill="${col.b}"/>`:''}<circle cx="${n.x}" cy="${n.y}" r="15" fill="#fffaf7" stroke="${has(n.i,'b')?'#fff':col.t}" stroke-width="${has(n.i,'b')?1:4}"/><text x="${n.x}" y="${n.y+5.500}" font-size="15" fill="#34101b">${n.i+1}</text>`).join('')}
+<g id="mGo"></g><g id="mJewel"></g>${N.map(n=>`<text class="nm" x="${n.x}" y="${n.y+37}">${n.name}</text>`).join('')}<g id="mPawn"></g>`;
+const setVB=()=>{map.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);map.classList.toggle('far',scale()<.62)};
+const scale=()=>Math.min((map.clientWidth||390)/vb.w,(map.clientHeight||500)/vb.h);
+let anim;function goVB(t){cancelAnimationFrame(anim);if(matchMedia('(prefers-reduced-motion:reduce)').matches){vb=t;return setVB()}const f={...vb},t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/420),e=k*(2-k);for(const p of'xywh')vb[p]=f[p]+(t[p]-f[p])*e;setVB();if(k<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
+const frame=(x0,y0,x1,y1,min=420)=>{const w=Math.max(x1-x0,min),h=Math.max(y1-y0,min);return{x:(x0+x1-w)/2,y:(y0+y1-h)/2,w,h}};
+const fitAll=()=>goVB({x:-10,y:0,w:W+20,h:H});
+const focus=ids=>{const xs=ids.map(i=>N[i].x),ys=ids.map(i=>N[i].y);goVB(frame(Math.min(...xs)-70,Math.min(...ys)-85,Math.max(...xs)+70,Math.max(...ys)+60))};
+function zoomBy(k,cx,cy){cancelAnimationFrame(anim);const w=Math.min(1700,Math.max(260,vb.w*k)),r=w/vb.w;cx??=vb.x+vb.w/2;cy??=vb.y+vb.h/2;vb={x:cx-(cx-vb.x)*r,y:cy-(cy-vb.y)*r,w,h:vb.h*r};setVB()}
+const pt=e=>{const m=map.getScreenCTM().inverse();return new DOMPoint(e.clientX,e.clientY).matrixTransform(m)};
+const ptr=new Map;let moved=0;
+map.addEventListener('pointerdown',e=>{map.setPointerCapture(e.pointerId);if(!ptr.size)moved=0;else moved=99;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY})});
+map.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p)return;const q={x:e.clientX,y:e.clientY},s=scale();moved+=Math.hypot(q.x-p.x,q.y-p.y);if(moved<8&&ptr.size<2)return;cancelAnimationFrame(anim);
+  if(ptr.size===1){vb.x=Math.max(-200-vb.w/2,Math.min(W+200-vb.w/2,vb.x-(q.x-p.x)/s));vb.y=Math.max(-200-vb.h/2,Math.min(H+200-vb.h/2,vb.y-(q.y-p.y)/s));setVB()}
+  else{const o=[...ptr].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(p.x-o.x,p.y-o.y),d1=Math.hypot(q.x-o.x,q.y-o.y),c=pt({clientX:(q.x+o.x)/2,clientY:(q.y+o.y)/2});if(d1>10)zoomBy(d0/d1,c.x,c.y)}
+  ptr.set(e.pointerId,q)});
+for(const t of['pointerup','pointercancel'])map.addEventListener(t,e=>{const tap=ptr.size===1&&moved<8&&t==='pointerup';ptr.delete(e.pointerId);if(tap)tapMap(pt(e))});
+map.addEventListener('wheel',e=>{e.preventDefault();const c=pt(e);zoomBy(e.deltaY>0?1.12:.89,c.x,c.y)},{passive:false});
+function tapMap(p){const near=l=>l.map(i=>[Math.hypot(N[i].x-p.x,N[i].y-p.y),i]).sort((a,b)=>a[0]-b[0])[0],r=30/scale();const go=myTurn()?near([...new Set(moves(L.game,L.game.turn).map(m=>m.to))]):null,any=near(N.map(n=>n.i));
+  if(go&&go[0]<Math.max(r,24)&&(go[1]===any[1]||any[0]>18)){sel=go[1];list=false;return draw()}
+  if(any[0]<r)toast(`${any[1]+1}, ${N[any[1]].name}`)}
+
+/* ---------- playing ---------- */
+const humans=()=>[...new Set(L.seats.filter(s=>s!=='bot'))];
+const solo=()=>mode==='local'&&humans().length<=1;
+const settled=()=>shown&&shown.idx>=L.game.log.length;
+const seesBird=()=>{if(!L.game)return false;if(L.game.over&&settled())return true;if(L.seats[0]==='bot')return false;return mode==='net'?L.seats[0]===pid:solo()||(L.game.turn===0&&unlocked)};
+function myTurn(){const g=L&&L.game;if(!g||g.over||busy||!settled())return false;const c=L.seats[g.turn];if(c==='bot')return false;if(mode==='net')return c===pid;return g.turn!==0||solo()||unlocked}
+function feed(){const g=L.game;show('game');
+  if(!shown||shown.id!==g.id){shown={id:g.id,idx:0,pos:g.start.slice(),saw:null};if(g.log.length>g.n*2+4){shown.idx=g.log.length;shown.pos=g.pos.slice();shown.saw=g.seen}sel=null;list=false;unlocked=false;$('say').textContent='Die Jagd beginnt.';vb={x:-10,y:0,w:W+20,h:H};setVB();$('mPawn').innerHTML='';if(!g.over&&g.hour<2)intro()}
+  if(!queue)step();else draw()}
+function step(){queue=0;if(!L||!L.game||!shown||shown.id!==L.game.id)return;const g=L.game;
+  if(shown.idx<g.log.length){const e=g.log[shown.idx++],c=tag(e.s);let s='';
+    if(e.k==='m'){shown.pos[e.s]=e.to;if(e.s===0){if(e.v||e.j)shown.saw={at:e.to,h:e.h};s=e.j?`Alarm! Der Dieb hat ein Juwel gestohlen. Ort: ${N[e.to].name}.`:e.v?`Der Dieb wurde gesehen! Ort: ${N[e.to].name}.`:e.t==='s'?'Der Dieb nutzt ein Rauch-Ticket. Womit er fuhr, bleibt geheim.':`Der Dieb fährt heimlich ${BY[e.t]}.`}else s=`${c} fährt ${BY[e.t]} nach ${N[e.to].name}.`}
+    else if(e.k==='d')s='Der Dieb macht einen Doppelzug!';else if(e.k==='w')s=`Trillerpfeife von ${c}: Der Dieb ist ${e.south?'südlich':'nördlich'} der Themse.`;else s=`${c} kann nicht fahren und setzt aus.`;
+    $('say').textContent=s;draw();queue=setTimeout(step,e.v||e.j||e.k==='w'||e.k==='d'?1700:950);return}
+  draw();arrive()}
+function intro(){const me=mode==='net'?L.seats.indexOf(pid):-1;modal(`<h2>${mode!=='net'?'Wer ist wer?':me===0?'Du bist der Dieb':me>0?`Du bist Detektiv (${CAST[me][1]})`:'Du schaust zu'}</h2>
+  <p>${me===0?'Niemand sieht, wohin du fährst. Bleib 18 Züge lang frei, dann gewinnst du.':me>0?'Fang mit den anderen Detektiven den Dieb: Fahr auf den Ort, an dem er steht.':'Die Detektive gewinnen, wenn einer auf dem Ort des Diebs landet. Der Dieb gewinnt, wenn er 18 Züge lang frei bleibt.'}</p>
+  <div class="lineup">${L.seats.map((v,i)=>`<div class="${i===me?'me':''}">${face(i)}<span><b>${esc(nameOf(v))}${i===me?' (du)':''}</b><i class="note">${i?`Detektiv, Figur: ${CAST[i][1]}`:'Dieb, Figur: Elster'}</i></span></div>`).join('')}</div><button class="main" data-a="ready">Los geht’s</button>`)}
+let lastFocus='';
+function arrive(){const g=L.game;if(g.over)return finish();
+  const key=g.id+g.log.length+g.turn;const c=L.seats[g.turn];
+  if(mode==='local'&&g.turn===0&&c!=='bot'&&!solo()&&!unlocked){$('gate').innerHTML=`${face(0)}<h2>Gib das Handy an ${esc(nameOf(c))}</h2><p>Der Dieb ist dran. Alle anderen schauen weg!</p><button class="main" data-a="unlock">Ich bin ${esc(nameOf(c))}, Karte zeigen</button>`;$('gate').hidden=false;return}
+  if(myTurn()&&lastFocus!==key){lastFocus=key;focus([g.pos[g.turn],...moves(g,g.turn).map(m=>m.to)]);if(mode==='net')try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}}
+function draw(){if(!L||!L.game||!shown)return;const g=L.game,mine=myTurn(),bird=seesBird(),done=g.over&&settled();
+  const rides=g.log.slice(0,shown.idx).filter(e=>e.k==='m'&&e.s===0);
+  $('clock').textContent=done?(g.over.win==='m'?'Dieb entkommen':'Dieb gefangen'):rides.length?`Zug ${rides.length} von ${LAST}`:'Mitternacht';
+  $('track').innerHTML=Array.from({length:LAST},(_,i)=>{const e=rides[i],v=SEEN.includes(i+1);return`<div class="${e?e.t:''}${v?' eye':''}${i===rides.length-1?' now':''}" title="Zug ${i+1}${v?', Dieb wird gezeigt':''}">${e?ic(e.t):v?ic('e'):i+1}</div>`}).join('');
+  const cur=$('track').children[Math.max(0,rides.length-1)];$('track').scrollLeft=cur.offsetLeft-$('track').offsetLeft-120;
+  const my=mode==='net'?pid:null;$('cast').innerHTML=L.seats.map((v,i)=>`<div class="${settled()&&!done&&i===g.turn?'on':''}${i?'':' thief'}">${face(i)}<span><b>${v===my?'Du':esc(nameOf(v))}</b><i>${i?'Detektiv':'Dieb'}</i></span></div>`).join('');
+  const on=$('cast').querySelector('.on');if(on)$('cast').scrollLeft=on.offsetLeft-$('cast').offsetLeft-120;
+  // map layers
+  const hint=g.hints&&settled()&&!done&&g.hour>0;$('mMaybe').innerHTML=hint?g.poss.map(p=>`<circle class="maybe" cx="${N[p].x}" cy="${N[p].y}" r="33"/>`).join(''):'';
+  $('mJewel').innerHTML=(settled()?g.jewels:g.extras?JEWELS.filter(j=>!rides.some(e=>e.j&&e.to===j)):[]).map(j=>`<use href="#i-j" x="${N[j].x+8}" y="${N[j].y-34}" width="32" height="24" color="#e8477a"/>`).join('');
+  $('mTrail').innerHTML=done?`<path d="M${[g.start[0],...rides.map(e=>e.to)].map(i=>N[i].x+' '+N[i].y).join('L')}" fill="none" stroke="#171a26" stroke-width="9" stroke-linejoin="round" opacity=".75"/>`:'';
+  const ms=mine?moves(g,g.turn):[];if(sel!==null&&!ms.some(m=>m.to===sel))sel=null;
+  $('mGo').innerHTML=[...new Set(ms.map(m=>m.to))].map(i=>`<circle class="${i===sel?'sel':'go'}" cx="${N[i].x}" cy="${N[i].y}" r="28"/>`).join('');
+  const pw=$('mPawn');for(let i=g.n;i>=0;i--){let el=$('pw'+i);if(!el){el=document.createElementNS('http://www.w3.org/2000/svg','g');el.id='pw'+i;el.setAttribute('class','pawn');el.innerHTML=`<circle r="27" cy="-24" fill="${i?'#34101b':'#4fd0c0'}"/><path d="M-9-2L0 12 9-2z" fill="${i?'#34101b':'#4fd0c0'}"/><use href="#c${i}" x="-24" y="-48" width="48" height="48"/><text class="pn" y="-60"></text>`;pw.append(el)}
+    el.lastElementChild.textContent=(mode==='net'&&L.seats[i]===pid?'Du':nameOf(L.seats[i]))+(i?'':' (Dieb)');
+    let at=shown.pos[i],vis=true;if(i===0&&!bird){vis=!!shown.saw;at=shown.saw?shown.saw.at:0;el.style.opacity=shown.saw&&rides.length&&rides[rides.length-1].h===shown.saw.h?1:.45}else el.style.opacity=1;
+    el.style.display=vis?'':'none';el.style.transform=`translate(${N[at].x}px,${N[at].y}px)`}
+  drawPanel(g,mine,ms,bird,done)}
+const hand=(tk)=>`<div class="hand">${Object.keys(tk).map(t=>`<div class="tk ${t}${tk[t]?'':' zero'}" title="${T[t]}-Tickets">${ic(t)}${tk[t]}</div>`).join('')}</div>`;
+function drawPanel(g,mine,ms,bird,done){const p=$('panel'),s=g.turn,ctl=L.seats[s];
+  if(done){p.innerHTML=`<div class="who">${face(g.over.win==='m'?0:g.over.by||1)}<div><b>${g.over.win==='m'?'Der Dieb gewinnt':'Die Detektive gewinnen'}</b><span class="note">${over(g)} Die dunkle Linie zeigt den Fluchtweg.</span></div></div><div class="acts"><button class="main" data-a="again">Noch mal spielen</button><button class="line" data-a="leave">Verlassen</button></div>`;return}
+  if(!mine){const m=mode==='net'?L.seats.indexOf(pid):-1;p.innerHTML=`<div class="who">${face(s)}<div><b>${settled()?`${esc(tag(s))} ist dran`:'Unterwegs…'}</b><span class="note">${settled()?(s?'Ein Detektiv':'Der Dieb')+' überlegt.':''}${mode==='net'&&m<0?' Du schaust zu.':''}</span></div></div>${m>=0?hand(g.tk[m]):''}`;return}
+  const from=N[g.pos[s]].name;let mid='';
+  if(sel!==null)mid=`<div class="note">Womit nach <b style="color:var(--ink)">${N[sel].name}</b>?</div><div class="hand">${ms.filter(m=>m.to===sel).map(m=>`<button class="tk ${m.t}" data-a="go" data-to="${sel}" data-t="${m.t}">${ic(m.t)}${T[m.t]}</button>`).join('')}</div>`;
+  else if(list)mid='<div>'+[...new Set(ms.map(m=>m.to))].sort((a,b)=>N[a].name<N[b].name?-1:1).map(to=>`<div class="mv">${N[to].name}<span>${ms.filter(m=>m.to===to).map(m=>`<button class="tk ${m.t}" data-a="go" data-to="${to}" data-t="${m.t}" aria-label="${T[m.t]} nach ${N[to].name}">${ic(m.t)}</button>`).join('')}</span></div>`).join('')+'</div>';
+  p.innerHTML=`<div class="who">${face(s)}<div><b>${esc(nameOf(ctl))}, du bist dran</b><span class="note">Du bist ${s?`Detektiv (${CAST[s][1]})`:"der Dieb"}. ${s===0&&g.dbl?'Doppelzug: Du fährst jetzt zweimal. ':s===0&&g.log.length&&g.log.at(-1).s===0&&g.hour?'Jetzt die zweite Fahrt. ':''}Du stehst hier: ${from}. Tippe auf einen leuchtenden Ort.</span></div></div>${hand(g.tk[s])}${mid}
+  <div class="acts"><button class="line" data-a="list">${list?'Liste schließen':'Ziele als Liste'}</button>${s===0?(g.tk[0].d&&!g.dbl&&g.hour<LAST-1&&!(g.log.length&&g.log.at(-1).s===0)?'<button class="line" data-a="double">Doppelzug</button>':''):g.whistle[s]&&g.hour?'<button class="line" data-a="whistle">Trillerpfeife</button>':''}</div>`}
+const over=g=>({caught:`${esc(tag(g.over.by))} hat den Dieb erwischt. Ort: ${N[g.pos[0]].name}.`,trapped:'Der Dieb konnte nirgends mehr hin.',dawn:'Die Sonne geht auf und der Dieb ist weg.',stranded:'Kein Detektiv kann mehr fahren.'})[g.over.why];
+let told='';function finish(){if(told===L.game.id)return;told=L.game.id;const g=L.game,m=g.over.win==='m';modal(`<div style="display:flex;gap:10px">${m?`<span style="width:110px">${face(0)}</span>`:g.pos.slice(1).map((_,i)=>`<span style="flex:1;max-width:84px">${face(i+1)}</span>`).join('')}</div><h2 style="font-size:36px">${m?'Der Dieb ist entkommen!':'Gefangen!'}</h2><p>${over(g)}</p><button class="main" data-a="close">Fluchtweg ansehen</button>`);fitAll()}
+
+/* ---------- buttons ---------- */
+const act=fn=>{sel=null;list=false;commit(d=>{fn(d.game);runBots(d.game,d.seats)})};
+const A={create,rules(){modal($('rules').innerHTML)},close(){$('dlg').close()},ready(){$('dlg').close()},leave,
+ join(){const c=$('code').value.trim().toUpperCase();c.length===4?enter(c):toast('Der Code hat vier Buchstaben.')},
+ enter(b){enter(b.dataset.id)},
+ local(){mode='local';const s=store.get('people');people=s&&s.length?s:[];const n=$('nick').value.trim();if(!people.length&&n)people=[{id:rid(),name:n}];L={status:'lobby',seats:seatsFor(people.map(p=>p.id),4),set:{...DEF},game:null,rev:1};changed()},
+ resume(){const s=store.get('local');if(!s)return;mode='local';L=s.L;people=s.people;shown=null;changed()},
+ addp(){const n=$('pname').value.trim();if(!n)return;if(people.length>5)return toast('Höchstens sechs Mitspieler.');people.push({id:rid(),name:n});$('pname').value='';store.set('people',people);L.seats=fixSeats();drawSetup();$('pname').focus()},
+ drop(b){people=people.filter(p=>p.id!==b.dataset.id);store.set('people',people);L.seats=fixSeats();drawSetup()},
+ shuffle(){const s=fixSeats();for(let i=s.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[s[i],s[j]]=[s[j],s[i]]}commit(d=>{d.seats=s})},
+ start(){if(mode==='local'&&!people.length)return toast('Füge mindestens einen Namen hinzu.');start()},
+ unlock(){unlocked=true;$('gate').hidden=true;draw();arrive()},
+ go(b){if(!myTurn())return;const m={to:+b.dataset.to,t:b.dataset.t};act(g=>{play(g,m);if(g.turn!==0||g.over)unlocked=false})},
+ double(){if(myTurn())act(g=>double(g))},whistle(){if(myTurn())act(g=>whistle(g))},
+ list(){list=!list;sel=null;draw()},zin(){zoomBy(.75)},zout(){zoomBy(1.33)},fit:fitAll,
+ again(){commit(d=>{d.status='lobby';d.game=null})},
+ menu(){modal(`<h2>${mode==='net'?'Lobby '+esc(code):'Menü'}</h2><p class="note">Jemand muss weg? Gib die Rolle dem Computer oder jemand anderem.</p>${seatRows(true)}<div class="two"><button class="line" data-a="leave">Spiel verlassen</button><button class="main" data-a="close">Weiterspielen</button></div>`)}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b)});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.seat!==undefined){const i=+t.dataset.seat,v=t.value;
+   if(L.status==='play')return commit(d=>{d.seats[i]=v;runBots(d.game,d.seats)});
+   const s=fixSeats(),old=s[i],j=v==='bot'?-1:s.indexOf(v);s[i]=v;if(j>=0&&j!==i)s[j]=old;commit(d=>{d.seats=s})}
+  else if(t.dataset.o){const k=t.dataset.o,v=k==='dets'?+t.value:t.checked;commit(d=>{d.set[k]=v})}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='pname')A.addp();if(e.target.id==='code')A.join()}});
+const ro=new ResizeObserver(()=>setVB());ro.observe($('stage'));
+
+/* ---------- boot ---------- */
+$('nick').value=store.get('nick')||'';$('resume').hidden=!store.get('local')?.L?.game;setVB();
+{const net=$('net');if(!FIREBASE_URL)net.textContent='Für Lobbys fehlt noch die Firebase-Adresse im Code. An diesem Handy könnt ihr schon spielen.';
+ else{db=connect(FIREBASE_URL);net.textContent='Lobbys sind bereit. Wer diese Seite und euren Code hat, kann mitspielen.';const c=store.get('code');if(c&&$('nick').value)enter(c)}}
+}
+</script>
+</body>
+</html>
