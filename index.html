@@ -172,13 +172,35 @@ dialog h3{margin-top:6px;font-size:21px}
 <h3>Tickets</h3><ul><li>Jeder Detektiv startet mit 9 Taxi, 7 Bus und 5 U-Bahn. Jedes benutzte Ticket bekommt der Dieb.</li><li>Der Dieb startet mit 4 Taxi, 3 Bus, 3 U-Bahn, 3 Rauch und 2 Doppelzügen. Ab 5 Detektiven bekommt er mehr Rauch und Doppelzüge.</li><li><b>Rauch</b> gilt für jede Fahrt und verrät nicht, womit der Dieb fuhr.</li><li><b>Doppelzug</b>: Der Dieb fährt zweimal hintereinander. Beide Fahrten zählen zu den 18 Zügen.</li><li>Wer als Detektiv nicht fahren kann, setzt aus. Kann keiner mehr fahren, gewinnt der Dieb.</li></ul>
 <h3>Juwelen und Trillerpfeifen (abschaltbar)</h3><ul><li>Vier Juwelen liegen auf der Karte, auf größeren Karten bis zu acht. Hält der Dieb dort, stiehlt er eins und bekommt ein Rauch-Ticket. Der Alarm verrät aber allen, wo er ist.</li><li>Jeder Detektiv darf einmal pro Spiel vor seinem Zug pfeifen. Dann erfahrt ihr, ob der Dieb nördlich oder südlich der Themse ist.</li></ul>
 <button class="main" data-a="close">Alles klar</button></template>
+<style>
+[data-sec]{user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.fxs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fxs button{background:#290b14;padding:10px;text-align:left;line-height:1.25}.fxs small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+#fx{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--ink);overflow:hidden;z-index:99;pointer-events:none}
+#fx.full{pointer-events:auto;display:grid;place-content:center;justify-items:center;text-align:center;gap:16px;padding:24px;background:#12050a}
+#fx.full p{max-width:30ch;font-size:19px}
+#fx .boo{width:min(120vw,95vh);aspect-ratio:1;animation:boo .28s cubic-bezier(.2,.9,.3,1.3) both,shake .09s .28s 9 alternate}
+@keyframes boo{from{transform:scale(.05)}}@keyframes shake{from{translate:-9px 4px}to{translate:9px -5px}}
+#fx .eye2{width:62px;height:62px;border-radius:50%;background:radial-gradient(circle,#12050a 0 26%,#e8477a 28% 60%,#fff 62%);animation:lid 2.6s both}
+@keyframes lid{0%,35%{transform:scaleY(0)}70%,100%{transform:scaleY(1)}}
+#fx .fly{position:absolute;left:-90px;width:78px;height:78px;animation:fly 3.4s linear both}
+@keyframes fly{50%{transform:translate(55vw,-70px) rotate(12deg)}to{transform:translate(calc(100vw + 200px),30px) rotate(-10deg)}}
+#fx .fog{position:absolute;inset:-20%;background:radial-gradient(circle at 30% 40%,#efe7f0 0 25%,#efe7f0dd 45%,#ddd5dff0 70%);animation:fog 5s ease-in-out infinite alternate}
+@keyframes fog{to{transform:translate(9%,-5%)}}
+#fx .crack{position:absolute;inset:0;width:100%;height:100%}
+#fx .ghost{position:absolute;left:16px;right:16px;top:32%;background:#12050af2;border:2px solid #4fd0c0;border-radius:18px;padding:22px;text-align:center;font:400 27px/1.25 "Yeseva One",Georgia,serif;overflow-wrap:anywhere}
+.fx-flip{transform:rotate(180deg);transition:transform .8s}.fx-tiny{transform:scale(.28);transition:transform .8s}
+.fx-sway{animation:sway 2.4s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-9deg) scale(1.12) skewX(5deg)}to{transform:rotate(9deg) scale(1.2) skewX(-6deg)}}
+</style>
+<div id="fx" popover="manual" hidden></div>
 <div id="toast" role="status" hidden></div>
 
 <script>
-/* ===== ONLINE LOBBIES: paste your Firebase Realtime Database address between the quotes ===== */
-const FIREBASE_URL = "https://elster-cb851-default-rtdb.europe-west1.firebasedatabase.app/";
-/* It looks like https://something-default-rtdb.europe-west1.firebasedatabase.app ============= */
+/* Geheimcode für das Troll-Panel: hier ändern */
+var TROLL_CODE = "2412";
+/* Firebase-Adresse: am besten in config.js eintragen, dann bleibt sie bei Updates erhalten */
+var FIREBASE_URL = "";
 </script>
+<script src="config.js"></script>
 <script>
 /*ENGINE*/
 const RAW=`ham Hampstead 330 60|hig Highgate 470 48|kil Kilburn 165 120|bel Belsize Park 335 155|cam Camden Town 455 205|ken Kentish Town 500 118|hol Holloway 615 95|fin Finsbury Park 725 48|sto Stoke Newington 850 80|hib Highbury 710 160|dal Dalston 845 180|hac Hackney 950 135|sjw St John’s Wood 245 228|pri Primrose Hill 355 252|kgx King’s Cross 570 240|ang Angel 680 258|hox Hoxton 800 268|bet Bethnal Green 925 262|mai Maida Vale 135 235|eus Euston 490 300|reg Regent’s Park 395 340|bak Baker Street 300 335|pad Paddington 190 335|not Notting Hill 70 365|blo Bloomsbury 565 345|cle Clerkenwell 655 345|old Old Street 750 350|sho Shoreditch 840 362|mil Mile End 950 370|mar Marylebone 275 420|oxf Oxford Circus 385 430|soh Soho 475 405|hbn Holborn 590 435|bar Barbican 690 430|liv Liverpool Street 790 440|whi Whitechapel 890 455|arc Marble Arch 185 440|bay Bayswater 100 475|shb Shepherd’s Bush 35 560|may Mayfair 300 505|pic Piccadilly 410 520|cov Covent Garden 505 495|fle Fleet Street 605 520|stp St Paul’s 700 512|ban Bank 780 525|tow Tower Hill 865 545|lim Limehouse 955 555|hyd Hyde Park 210 535|kns Kensington 120 580|hmm Hammersmith 35 690|kni Knightsbridge 235 625|grp Green Park 345 600|cha Charing Cross 475 590|vic Victoria 345 690|wes Westminster 455 685|sks South Kensington 180 705|ear Earl’s Court 95 755|slo Sloane Square 275 760|pim Pimlico 390 775|che Chelsea 200 820|ful Fulham 95 845|can Canary Wharf 918 665|wat Waterloo 600 680 s|sou Bankside 690 645 s|lon London Bridge 780 665 s|brm Bermondsey 780 755 s|ele Elephant & Castle 680 765 s|lam Lambeth 575 780 s|vau Vauxhall 510 885 s|bat Battersea 385 940 s|put Putney 100 975 s|wan Wandsworth 230 1000 s|cla Clapham 420 1050 s|swl Stockwell 530 985 s|brx Brixton 600 1080 s|kng Kennington 635 870 s|cbw Camberwell 725 890 s|rot Rotherhithe 800 845 s|pec Peckham 815 960 s|dep Deptford 890 900 s|grn Greenwich 965 860 s|new New Cross 900 1000 s|dul Dulwich 725 1070 s|bla Blackheath 965 1080 s|clj Clapham Junction 305 1080 s|wim Wimbledon 130 1090 s|syd Sydenham 840 1100 s`;
@@ -262,7 +284,7 @@ let db=null,mode=null,L=null,people=[],unsub=[],code=null,busy=false,sel=null,li
 const DEF={dets:4,extras:true,hints:true,sharp:true};
 const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,4200)};
 const show=id=>['home','setup','game'].forEach(x=>$(x).hidden=x!==id);
-const nameOf=id=>id==='bot'?'Computer':(people.find(p=>p.id===id)||{name:'Jemand'}).name;
+let potato=false;const nameOf=id=>potato?'Kartoffel':id==='bot'?'Computer':(people.find(p=>p.id===id)||{name:'Jemand'}).name;
 const modal=h=>{$('dlgIn').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0};
 
 /* ---------- Firebase connection (plain web requests, no library) ---------- */
@@ -306,9 +328,9 @@ async function enter(c){const n=nick();if(!n)return;if(!db)return toast('Die Lob
   leaveSubs();code=c;mode='net';shown=null;L=null;people=[];store.set('code',c);
   const lost=()=>{toast('Verbindung zur Lobby verloren.');quit()};
   unsub=[lobby().onSnapshot(s=>{if(!s.exists){if(!s.metadata.fromCache){toast('Diese Lobby wurde geschlossen.');quit()}return}L=structuredClone(s.data());changed()},lost),
-   db.collection('lobbies/'+c+'/players').onSnapshot(q=>{people=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.joined-b.joined);changed()},lost)]}
+   db.collection('lobbies/'+c+'/players').onSnapshot(q=>{const was=JSON.stringify(people);hearTroll(q.docs.find(d=>d.id==='troll')?.data());people=q.docs.filter(d=>d.id!=='troll').map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.joined-b.joined);if(JSON.stringify(people)!==was)changed()},lost)];heard=undefined}
 const leaveSubs=()=>{unsub.forEach(u=>u());unsub=[]};
-function quit(){leaveSubs();store.set('code',null);mode=L=code=null;shown=null;$('gate').hidden=true;if($('dlg').open)$('dlg').close();show('home');$('resume').hidden=!store.get('local')?.L?.game}
+function quit(){stopFx();leaveSubs();store.set('code',null);mode=L=code=null;shown=null;$('gate').hidden=true;if($('dlg').open)$('dlg').close();show('home');$('resume').hidden=!store.get('local')?.L?.game}
 async function leave(){if(mode==='net'){const c=code,next=people.find(p=>p.id!==pid),l=L;leaveSubs();try{if(l.status==='lobby'&&l.host===pid){if(next)await db.doc('lobbies/'+c).update({host:next.id,hostName:next.name,rev:l.rev+1});else await db.doc('lobbies/'+c).delete()}await db.doc('lobbies/'+c+'/players/'+pid).delete()}catch(e){}}quit()}
 
 /* ---------- setup screen ---------- */
@@ -316,7 +338,7 @@ function changed(){if(!L)return;if(L.status==='play'&&L.game)return feed();if(!$
 function seatRows(can){const opts=v=>[['bot','Computer'],...people.map(p=>[p.id,p.name])].map(([i,n])=>`<option value="${esc(i)}"${i===v?' selected':''}>${esc(n)}</option>`).join('');
   const s=L.status==='play'?L.seats:fixSeats();return s.map((v,i)=>`<div class="seat">${face(i)}<div><label for="seat${i}"><b>${CAST[i][0]} <span class="note">(${CAST[i][1]})</span></b></label>${can?`<select id="seat${i}" data-seat="${i}">${opts(v)}</select>`:`<span class="note">${esc(nameOf(v))}${v===pid?' (du)':''}</span>`}</div></div>`).join('')}
 function drawSetup(){const net=mode==='net',can=!net||L.host===pid,a=document.activeElement,f=a&&a.id,val=f==='pname'?a.value:'';const o=L.set;
-  $('setupIn').innerHTML=(net?`<div><h2>Eure Lobby</h2><p class="big">${esc(code)}</p><p class="note">Alle öffnen diese Seite, geben den Code ein und tippen auf Beitreten.</p></div>`:`<h2 style="font-size:36px">Wer spielt mit?</h2>`)+
+  $('setupIn').innerHTML=(net?`<div><h2 data-sec>Eure Lobby</h2><p class="big" data-sec>${esc(code)}</p><p class="note">Alle öffnen diese Seite, geben den Code ein und tippen auf Beitreten.</p></div>`:`<h2 style="font-size:36px" data-sec>Wer spielt mit?</h2>`)+
   `<section class="box"><h3>Mitspieler</h3><div class="chips">${people.map(p=>net?`<span>${esc(p.name)}${p.id===L.host?', leitet die Lobby':''}</span>`:`<button data-a="drop" data-id="${esc(p.id)}" aria-label="${esc(p.name)} entfernen">${esc(p.name)} ×</button>`).join('')||'<span>Noch niemand</span>'}</div>
   ${net?'':`<div class="join"><input id="pname" maxlength="14" autocomplete="off" aria-label="Name" placeholder="Name eingeben" value="${esc(val)}"><button data-a="addp" class="line">Hinzufügen</button></div>`}</section>
   <section class="box"><h3>Wer ist was?</h3><p class="note">Der Dieb flieht allein. Alle Detektive spielen zusammen gegen ihn.</p>${seatRows(can)}${can?'<button class="line" data-a="shuffle">Rollen auslosen</button>':''}</section>
@@ -416,6 +438,60 @@ function drawPanel(g,mine,ms,bird,done){const p=$('panel'),s=g.turn,ctl=L.seats[
 const over=g=>({caught:`${esc(tag(g.over.by))} hat den Dieb erwischt. Ort: ${N[g.pos[0]].name}.`,trapped:'Der Dieb konnte nirgends mehr hin.',dawn:'Die Sonne geht auf und der Dieb ist weg.',stranded:'Kein Detektiv kann mehr fahren.'})[g.over.why];
 let told='';function finish(){if(told===L.game.id)return;told=L.game.id;const g=L.game,m=g.over.win==='m';modal(`<div style="display:flex;gap:10px">${m?`<span style="width:110px">${face(0)}</span>`:g.pos.slice(1).map((_,i)=>`<span style="flex:1;max-width:84px">${face(i+1)}</span>`).join('')}</div><h2 style="font-size:36px">${m?'Der Dieb ist entkommen!':'Gefangen!'}</h2><p>${over(g)}</p><button class="main" data-a="close">Fluchtweg ansehen</button>`);fitAll()}
 
+/* ---------- Troll-Panel ---------- */
+let heard,undo=[],dodge=0,aud=null,taps=[],trollOk=false,victim='me',sentAt=0;
+document.addEventListener('pointerdown',()=>{try{aud??=new(window.AudioContext||window.webkitAudioContext)();if(aud.state!=='running')aud.resume()}catch(e){}},true);
+// Alle Geräusche werden hier berechnet; die Lautstärke ist gedeckelt
+function tone(type,f,t0,len,vol=.25){if(!aud)return;try{const o=aud.createOscillator(),g=aud.createGain(),a=aud.currentTime+t0;o.type=type;o.frequency.setValueAtTime(f[0],a);f.slice(1).forEach((x,i)=>o.frequency.linearRampToValueAtTime(x,a+len*(i+1)/(f.length-1)));g.gain.setValueAtTime(.0001,a);g.gain.linearRampToValueAtTime(vol,a+.02);g.gain.linearRampToValueAtTime(.0001,a+len);o.connect(g).connect(aud.destination);o.start(a);o.stop(a+len+.05)}catch(e){}}
+function hiss(len,freq,vol=.3){if(!aud)return;try{const b=aud.createBuffer(1,aud.sampleRate*len,aud.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const n=aud.createBufferSource(),q=aud.createBiquadFilter(),g=aud.createGain();n.buffer=b;q.type='bandpass';q.frequency.value=freq;g.gain.value=vol;n.connect(q).connect(g).connect(aud.destination);n.start()}catch(e){}}
+const screech=()=>{tone('sawtooth',[700,1500,900,1300,300],0,.95,.24);tone('square',[330,760,420,180],0,.95,.14);hiss(.9,1900,.4)};
+const fx=$('fx');
+function layer(html,full){fx.className=full?'full':'';fx.innerHTML=html;fx.hidden=false;try{fx.showPopover()}catch(e){}}
+function stopFx(){undo.forEach(u=>u());undo=[];try{fx.hidePopover()}catch(e){}fx.hidden=true;fx.innerHTML='';fx.className=''}
+const later=(f,ms)=>{const t=setTimeout(f,ms);undo.push(()=>clearTimeout(t))};
+const cls=(c)=>{const e=$('game').hidden?($('setup').hidden?$('home'):$('setup')):c==='fx-tiny'?$('game'):map;e.classList.add(c);undo.push(()=>e.classList.remove(c))};
+const BOO=`<svg class="boo" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 6C40 6 12 54 14 104c2 50 38 90 86 90s84-40 86-90C188 54 160 6 100 6z" fill="#0c0d15"/><path d="M30 26l30 24M58 8l18 32M170 26l-30 24M142 8l-18 32" stroke="#1f5f74" stroke-width="9" stroke-linecap="round"/><path d="M34 62l52 22M166 62l-52 22" stroke="#e8477a" stroke-width="8" stroke-linecap="round"/><circle cx="62" cy="92" r="23" fill="#fff"/><circle cx="138" cy="92" r="23" fill="#fff"/><circle cx="66" cy="94" r="7" fill="#c3003c"/><circle cx="134" cy="94" r="7" fill="#c3003c"/><path d="M62 112Q100 86 138 112L100 132z" fill="#5b5d6c"/><path d="M66 138Q100 122 134 138 128 186 100 190 72 186 66 138z" fill="#7d0f2d"/><path d="M72 137l7 13 8-16 8 16 6-16 7 16 8-15 7 15 6-13" fill="none" stroke="#fff" stroke-width="5"/><path d="M84 184q16-26 32 0-16 8-32 0z" fill="#e8477a"/></svg>`;
+const boo=()=>{layer(BOO,true);screech();try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}later(stopFx,1700)};
+const msg=t=>{$('say').textContent=t;if($('game').hidden)toast(t)};
+const FX={
+ boo:['Elster-Schreck','Schreit dir ins Gesicht',1900,boo],
+ eyes:['Augen im Dunkeln','Erst still, dann BUH',5400,()=>{layer('<div style="display:flex;gap:34px"><i class="eye2"></i><i class="eye2"></i></div>',true);tone('sine',[60,48,70],0,3,.3);later(boo,3400)}],
+ look:['Suchbild','„Findest du den Dieb?“',7400,()=>{layer('<h2>Findest du den Dieb?</h2><svg viewBox="0 0 300 260" width="300"><rect width="300" height="260" rx="16" fill="#4d1a29"/>'+Array.from({length:70},(_,i)=>`<use href="#c${1+i%9}" x="${(i%10)*29+6}" y="${Math.floor(i/10)*36+6}" width="25" height="25"/>`).join('')+'</svg><p>Geh ganz nah ran und schau genau hin.</p>',true);later(boo,5400)}],
+ caught:['Falsches Ende','Spiel vorbei. Oder?',6400,()=>{const t=L&&L.seats&&L.seats[0]===pid;layer(`<div style="width:150px">${face(t?1:0)}</div><h2 style="font-size:40px">${t?'Gefangen!':'Der Dieb ist entkommen!'}</h2><p>${t?'Ein Detektiv stand die ganze Zeit neben dir.':'Ihr wart leider viel zu langsam.'}</p>`,true);tone('triangle',[392,330,262,196],0,1.4,.3);later(()=>{fx.innerHTML='<h2 style="font-size:44px">Reingelegt!</h2><p>Das Spiel läuft weiter.</p>';tone('triangle',[262,392,523,784],0,.6,.3)},4000);later(stopFx,6200)}],
+ alarm:['Falscher Alarm','„Der Dieb ist hinter dir!“',4200,()=>{layer('<div class="ghost">Alarm! Der Dieb steht genau hinter dir!</div>');for(let i=0;i<4;i++)tone('square',[620,880,620],i*.7,.65,.12);later(stopFx,4000)}],
+ birds:['Elster-Schwarm','Zwölf Vögel stürmen los',5200,()=>{layer(Array.from({length:12},(_,i)=>`<svg class="fly" style="top:${8+Math.random()*78}%;animation-delay:${i*.13}s" viewBox="0 0 64 64"><use href="#c0"/></svg>`).join(''));for(let i=0;i<7;i++)tone('sawtooth',[900,620,800],i*.33,.2,.11);later(stopFx,5100)}],
+ flip:['Kopfüber','Die Karte steht kopf',12000,()=>{cls('fx-flip');tone('sine',[300,900,200],0,.8,.25);later(stopFx,12000)}],
+ sway:['Seekrank','Die Karte schwankt',10000,()=>{cls('fx-sway');later(stopFx,10000)}],
+ tiny:['Geschrumpft','Alles wird winzig',8000,()=>{cls('fx-tiny');tone('sine',[900,150],0,.8,.25);later(stopFx,8000)}],
+ fog:['Londoner Nebel','Man sieht fast nichts',9000,()=>{layer('<div class="fog"></div>');tone('sine',[110,104],0,2.2,.35);later(stopFx,9000)}],
+ dodge:['Fliehende Knöpfe','Die nächsten 4 Tipps gehen daneben',14000,()=>{dodge=4;undo.push(()=>{dodge=0;document.querySelectorAll('.ran').forEach(b=>{b.style.translate='';b.classList.remove('ran')})});later(stopFx,14000)}],
+ crack:['Glasbruch','Das Display „zerbricht“',5600,()=>{const w=innerWidth,h=innerHeight,x=w*.55,y=h*.4;let p='';for(let i=0;i<15;i++){let a=i/15*6.28+Math.random()*.3,l=0,d=`M${x} ${y}`;for(let k=0;k<6;k++){l+=Math.max(w,h)*.17;a+=(Math.random()-.5)*.35;d+=`L${(x+Math.cos(a)*l).toFixed(0)} ${(y+Math.sin(a)*l).toFixed(0)}`}p+=d}for(const q of[34,78,140])p+='M'+Array.from({length:13},(_,i)=>`${(x+Math.cos(i/12*6.28)*q*(.8+.4*(i%2))).toFixed(0)} ${(y+Math.sin(i/12*6.28)*q*(.8+.4*(i%2))).toFixed(0)}`).join('L');layer(`<svg class="crack" viewBox="0 0 ${w} ${h}"><path d="${p}" fill="none" stroke="#0009" stroke-width="4"/><path d="${p}" fill="none" stroke="#fff" stroke-width="1.700"/></svg>`);hiss(.5,4200,.6);[2100,2900,3500,2500].forEach((f,i)=>tone('sine',[f,f*.9],.05+i*.07,.3,.12));later(stopFx,5500)}],
+ potato:['Kartoffel-Zeit','Alle heißen Kartoffel',15000,()=>{potato=true;undo.push(()=>{potato=false;draw()});draw();msg('Alle sind jetzt Kartoffeln.');later(stopFx,15000)}],
+ pups:['Pups','Und jeder hört, woher er kommt',3600,()=>{for(let i=0;i<9;i++)tone('sawtooth',[95+Math.random()*50,60+Math.random()*30],i*.085,.1,.4);layer('<div class="ghost">Ups. Wer war das?</div>');later(stopFx,3400)}],
+ text:['','',5200,m=>{layer('<div class="ghost"></div>');fx.firstChild.textContent=m||'Buh';tone('sine',[220,330,200],0,1.6,.25);later(stopFx,5000)}],
+};
+fx.addEventListener('click',()=>{if(fx.className==='full'&&!fx.querySelector('.eye2'))stopFx()});
+function run(k,m){stopFx();if(k==='stop'||!Object.hasOwn(FX,k))return;FX[k][3](String(m||'').slice(0,50))}
+function hearTroll(t){const id=t?t.n:null;if(heard===undefined){heard=id;return}if(id===heard)return;heard=id;if(!t||t.k!=='stop'&&t.by===pid)return;if(t.to==='all'||t.to===pid)run(t.k,t.m)}
+async function troll(k,m){const now=Date.now();if(victim==='me'){$('dlg').close();setTimeout(()=>run(k,m),350);if(k!=='stop')setTimeout(()=>{if(!$('dlg').open&&mode)panel('Fertig. Noch einen?')},FX[k][2]+900);return}
+  if(now-sentAt<1200&&k!=='stop')return note('Kurz warten.');sentAt=now;
+  try{await db.doc('lobbies/'+code+'/players/troll').set({k,to:victim,by:pid,n:rid(),...(m?{m:m.slice(0,50)}:{})});note(k==='stop'?'Alles gestoppt.':`${FX[k][0]||'Nachricht'} ist unterwegs.`)}catch(e){note('Kam nicht an. Verbindung prüfen.')}}
+const note=t=>{const e=$('trollNote');if(e)e.textContent=t};
+function panel(t){const others=mode==='net'?people.filter(p=>p.id!==pid):[];if(victim!=='me'&&victim!=='all'&&!others.some(p=>p.id===victim))victim='me';
+  modal(`<h2>Troll-Panel</h2><label for="victim">Wen erwischt es?</label><select id="victim"><option value="me">Nur mich (zum Testen)</option>${others.length?'<option value="all">Alle außer mir</option>':''}${others.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select>
+  <p class="note" id="trollNote" role="status">${esc(t||'Niemand sieht, von wem es kommt.')}</p>
+  <h3>Schreck</h3><div class="fxs">${['boo','eyes','look'].map(btn).join('')}</div>
+  <h3>Streiche im Spiel</h3><div class="fxs">${['caught','alarm','birds','flip','sway','tiny','fog','dodge','crack','potato','pups'].map(btn).join('')}<button data-a="fxrand">Zufall<small>Überrasch mich</small></button></div>
+  <label for="trollMsg">Geisterstimme</label><div class="join"><input id="trollMsg" maxlength="50" autocomplete="off" placeholder="Ich sehe dich …"><button class="line" data-a="fxtext">Senden</button></div>
+  <div class="two"><button class="line" data-a="fxstop">Alles stoppen</button><button class="main" data-a="close">Schließen</button></div>`);$('victim').value=victim}
+const btn=k=>`<button data-a="fx" data-k="${k}">${FX[k][0]}<small>${FX[k][1]}</small></button>`;
+document.addEventListener('click',e=>{ // 3x schnell auf den Lobby-Code oder die Überschrift tippen
+  if(dodge>0){const b=e.target.closest('#game button,#setup button');if(b){e.stopPropagation();e.preventDefault();dodge--;b.classList.add('ran');b.style.translate=`${Math.round((Math.random()-.5)*170)}px ${-Math.round(30+Math.random()*90)}px`;tone('sine',[300,1100],0,.18,.25);if(!dodge)later(stopFx,500);return}}
+  if(!e.target.closest('[data-sec]')){taps=[];return}
+  const n=Date.now();taps=taps.filter(t=>n-t<1300);taps.push(n);if(taps.length<3)return;taps=[];
+  if(trollOk)panel();else modal('<h2>Geheimcode</h2><input id="trollCode" inputmode="numeric" autocomplete="off" aria-label="Geheimcode"><button class="main" data-a="unlocktroll">Öffnen</button>')},true);
+document.addEventListener('change',e=>{if(e.target.id==='victim')victim=e.target.value});
+
 /* ---------- buttons ---------- */
 const act=fn=>{sel=null;list=false;commit(d=>{fn(d.game);runBots(d.game,d.seats)})};
 const A={create,rules(){modal($('rules').innerHTML)},close(){$('dlg').close()},ready(){$('dlg').close()},leave,
@@ -430,15 +506,16 @@ const A={create,rules(){modal($('rules').innerHTML)},close(){$('dlg').close()},r
  unlock(){unlocked=true;$('gate').hidden=true;draw();arrive()},
  go(b){if(!myTurn())return;const m={to:+b.dataset.to,t:b.dataset.t};act(g=>{play(g,m);if(g.turn!==0||g.over)unlocked=false})},
  double(){if(myTurn())act(g=>double(g))},whistle(){if(myTurn())act(g=>whistle(g))},
+ unlocktroll(){if($('trollCode').value.trim()===String(TROLL_CODE)){trollOk=true;panel()}else{$('dlg').close();toast('Falscher Code.')}},fx(b){troll(b.dataset.k)},fxstop(){if(victim==='me'){stopFx();note('Gestoppt.')}else troll('stop')},fxtext(){const m=$('trollMsg').value.trim();if(m)troll('text',m);else note('Schreib erst etwas.')},fxrand(){troll(pick(Object.keys(FX).filter(k=>k!=='text')))},
  list(){list=!list;sel=null;draw()},zin(){zoomBy(.75)},zout(){zoomBy(1.33)},fit:fitAll,
  again(){commit(d=>{d.status='lobby';d.game=null})},
- menu(){modal(`<h2>${mode==='net'?'Lobby '+esc(code):'Menü'}</h2><p class="note">Jemand muss weg? Gib die Rolle dem Computer oder jemand anderem.</p>${seatRows(true)}<div class="two"><button class="line" data-a="leave">Spiel verlassen</button><button class="main" data-a="close">Weiterspielen</button></div>`)}};
+ menu(){modal(`<h2 data-sec>${mode==='net'?'Lobby '+esc(code):'Menü'}</h2><p class="note">Jemand muss weg? Gib die Rolle dem Computer oder jemand anderem.</p>${seatRows(true)}<div class="two"><button class="line" data-a="leave">Spiel verlassen</button><button class="main" data-a="close">Weiterspielen</button></div>`)}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b)});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.seat!==undefined){const i=+t.dataset.seat,v=t.value;
    if(L.status==='play')return commit(d=>{d.seats[i]=v;runBots(d.game,d.seats)});
    const s=fixSeats(),old=s[i],j=v==='bot'?-1:s.indexOf(v);s[i]=v;if(j>=0&&j!==i)s[j]=old;commit(d=>{d.seats=s})}
   else if(t.dataset.o){const k=t.dataset.o,v=k==='dets'?+t.value:t.checked;commit(d=>{d.set[k]=v})}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='pname')A.addp();if(e.target.id==='code')A.join()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='pname')A.addp();if(e.target.id==='code')A.join();if(e.target.id==='trollCode')A.unlocktroll()}});
 const ro=new ResizeObserver(()=>setVB());ro.observe($('stage'));
 
 /* ---------- boot ---------- */
